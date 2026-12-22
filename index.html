@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Hari Ibu, Mama</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;overflow-x:hidden;text-align:center;color:#ffe9f1;font-family:Quicksand,sans-serif;background:radial-gradient(circle at 50% 35%,#6b2a5c,#2a1238 55%,#140a24)}
+svg{width:min(92vw,420px);height:55vh;overflow:visible}
+.gambar{fill:none;stroke:#6fbf8b;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:tumbuh 4s ease-in-out .8s forwards}
+.muncul{transform:scale(0);animation:mekar 1.8s cubic-bezier(.3,1.3,.5,1) forwards;animation-delay:var(--d)}
+.goyang{transform-origin:200px 500px;animation:goyang 6s ease-in-out 8s infinite}
+.teks{opacity:0;animation:naik 2s ease forwards;animation-delay:var(--d)}
+h1{font:400 clamp(2.8rem,13vw,4.5rem)/1.2 'Great Vibes',cursive;color:#ff9fc4;text-shadow:0 0 22px #ff5c9d99}
+p{max-width:34ch;line-height:1.7}
+.jatuh{position:fixed;top:-20px;width:12px;height:16px;background:#ff9fc4;border-radius:80% 0 80% 0;opacity:.7;pointer-events:none;animation:jatuh linear infinite}
+@keyframes tumbuh{to{stroke-dashoffset:0}}
+@keyframes mekar{to{transform:scale(1)}}
+@keyframes naik{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes goyang{50%{transform:rotate(2deg)}}
+@keyframes jatuh{to{transform:translate(60px,105vh) rotate(420deg)}}
+</style>
+</head>
+<body>
+<svg id="taman" viewBox="0 0 400 500" role="img" aria-label="Bunga pink yang tumbuh lalu mekar"></svg>
+<h1 class="teks" style="--d:7s">Selamat Hari Ibu</h1>
+<p class="teks" style="--d:8.2s">Untuk mamaku tersayang, terimakasih banyak sudah ada selama ini di kehidupan kakak &lt;3</p>
+
+<script>
+const taman = document.getElementById('taman');
+
+function kelopak(jumlah, panjang, lebar, warna, putar, delay) {
+  let hasil = '';
+  for (let i = 0; i < jumlah; i++) {
+    const sudut = i * 360 / jumlah + putar;
+    hasil += `<g transform="rotate(${sudut})"><path class="muncul" style="--d:${delay + i * .07}s" fill="${warna}" d="M0 0C${-lebar} ${-panjang*.35} ${-lebar} ${-panjang} 0 ${-panjang}C${lebar} ${-panjang} ${lebar} ${-panjang*.35} 0 0Z"/></g>`;
+  }
+  return hasil;
+}
+
+function daun(x, y, putar, delay) {
+  return `<g transform="translate(${x} ${y}) rotate(${putar})"><path class="muncul" style="--d:${delay}s" fill="#5aab78" d="M0 0C20 -38 72 -38 100 0C72 30 24 28 0 0Z"/></g>`;
+}
+
+function tanam() {
+  taman.innerHTML = `
+    <ellipse cx="200" cy="492" rx="90" ry="10" fill="#4a2b3f"/>
+    <g class="goyang">
+      <path class="gambar" pathLength="1" d="M200 490C170 400 235 320 200 170"/>
+      ${daun(196, 405, -155, 2.2)}
+      ${daun(208, 320, -25, 3.2)}
+      <g transform="translate(200 165)">
+        ${kelopak(10, 125, 52, '#f0609a', 0, 4.6)}
+        ${kelopak(8, 98, 46, '#ff83b3', 22, 5.2)}
+        ${kelopak(7, 70, 36, '#ffa8ca', 5, 5.8)}
+        ${kelopak(6, 44, 24, '#ffc9de', 30, 6.3)}
+        <circle class="muncul" style="--d:6.8s" r="17" fill="#ffd66b"/>
+      </g>
+    </g>`;
+  // ulang animasi tulisan
+  document.querySelectorAll('.teks').forEach(el => {
+    el.style.animationName = 'none';
+    el.offsetHeight;
+    el.style.animationName = '';
+  });
+}
+
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement('div');
+  p.className = 'jatuh';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = 8 + Math.random() * 8 + 's';
+  p.style.animationDelay = 6 + Math.random() * 8 + 's';
+  document.body.appendChild(p);
+}
+
+tanam();
+</script>
+</body>
+</html>
